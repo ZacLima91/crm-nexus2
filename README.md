@@ -1,90 +1,159 @@
-# CRM Nexus 2.0 — Next.js 16 + Prisma
+# CRM Nexus 2.0
 
-Projeto convertido para Next.js 16 usando App Router e Prisma no lugar do Supabase.
+Sistema CRM e ERP desenvolvido para gestão de clientes, pedidos, estoque e operações comerciais.
 
 ## Tecnologias
 
-- Next.js 16
-- React 19
-- Prisma ORM
-- PostgreSQL
-- Tailwind CSS 4
-- TanStack Query
+* Next.js 16
+* React
+* TypeScript
+* Tailwind CSS
+* Prisma ORM
+* PostgreSQL
+* Docker
+* React Query
+* Lucide Icons
 
-## Configuração local
+## Funcionalidades
 
-### 1. Instalar dependências
+### Clientes
+
+* Cadastro de clientes
+* Edição de clientes
+* Exclusão de clientes
+* Pesquisa rápida
+* Impressão de etiquetas
+
+### Produtos
+
+* Cadastro de produtos
+* Categorias
+* Variações por cor e tamanho
+* Upload de múltiplas imagens
+* Controle de SKU
+* Ativação e desativação de produtos
+
+### Estoque
+
+* Controle de estoque por variação
+* Movimentações de entrada
+* Movimentações de saída
+* Ajustes de estoque
+* Estoque mínimo
+* Alertas de estoque baixo
+
+### Pedidos
+
+* Criação de pedidos
+* Associação com clientes
+* Controle de status
+* Controle de pagamento
+* Cancelamento com devolução automática de estoque
+* Impressão de pedidos
+
+### Separação (Picking)
+
+* Lista de separação
+* Conferência de produtos
+* Fluxo de preparação para envio
+
+### Financeiro
+
+* Faturamento total
+* Pedidos pagos
+* Pedidos pendentes
+* Ticket médio
+* Relatórios financeiros
+
+### Segurança
+
+* Autenticação
+* Controle de permissões
+* Perfis:
+
+  * ADMIN
+  * CLIENTS
+  * STOCK
+
+## Estrutura do Projeto
+
+```text
+src/
+├── app/
+├── components/
+├── hooks/
+├── lib/
+├── providers/
+└── generated/
+```
+
+## Instalação
+
+### Clonar projeto
+
+```bash
+git clone git@github.com:ZacLima91/crm-nexus2.git
+cd crm-nexus2
+```
+
+### Instalar dependências
 
 ```bash
 npm install
 ```
 
-### 2. Criar `.env.local`
+### Configurar ambiente
 
-```bash
-cp .env.example .env.local
-```
-
-Exemplo usando o PostgreSQL do Docker Compose:
+Criar arquivo:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/crm_nexus?schema=public"
-NODE_ENV="development"
+DATABASE_URL="postgresql://usuario:senha@localhost:5432/crm_nexus"
 ```
 
-### 3. Subir PostgreSQL local
-
-```bash
-docker compose up -d
-```
-
-### 4. Criar tabelas com Prisma
+### Prisma
 
 ```bash
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 ```
 
-Ou, para apenas sincronizar sem criar migration:
-
-```bash
-npx prisma db push
-```
-
-### 5. Rodar o projeto
+### Executar
 
 ```bash
 npm run dev
 ```
 
-Acesse:
+## Docker
 
-```txt
-http://localhost:3000
+Build:
+
+```bash
+docker compose build
 ```
 
-## Autenticação
+Executar:
 
-O projeto agora usa autenticação própria com:
+```bash
+docker compose up -d
+```
 
-- tabela `User`
-- tabela `Session`
-- senha criptografada com `bcryptjs`
-- cookie HTTP-only `crm_nexus_session`
+Logs:
 
-Rotas principais:
+```bash
+docker logs -f crm-app
+```
 
-- `POST /api/auth/signup`
-- `POST /api/auth/signin`
-- `POST /api/auth/signout`
-- `GET /api/auth/me`
+## Roadmap
 
-## Clientes
+* Dashboard avançado
+* Relatórios de lucro
+* Integração WhatsApp
+* Integração Loja Virtual
+* Automação de pedidos
+* Business Intelligence
 
-Os clientes ficam na tabela `Customer`, relacionados ao usuário logado por `ownerId`.
+## Autor
 
-Rotas principais:
+Zac Lima
 
-- `GET /api/customers`
-- `POST /api/customers`
-- `DELETE /api/customers/[id]`
+Desenvolvido para gestão comercial, estoque e operação de confecção.
