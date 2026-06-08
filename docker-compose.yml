@@ -1,0 +1,23 @@
+services:
+  crm-app:
+    build: .
+    container_name: crm-app
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      DATABASE_URL: "postgresql://crmnexus:92167497@crm-nexus-postgres:5432/crm_nexus"
+      NODE_ENV: production
+
+    volumes:
+      - ./uploads:/app/public/uploads
+
+    networks:
+      - crm-nexus-network
+
+networks:
+  crm-nexus-network:
+    external: true
+
